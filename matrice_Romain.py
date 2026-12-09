@@ -10,7 +10,7 @@ def afficheTable(tableJeux):
     for elem in tableJeux:
         print("[",end=" ")
         for l in elem:
-            print(f"{l:10s}",end="")
+            print(f"{l:15s}",end="")
         print("]",end="\n")
 
 def tour(joueurActu):   #joueur1 = True et joueur2(bot) = False
@@ -21,10 +21,9 @@ def tour(joueurActu):   #joueur1 = True et joueur2(bot) = False
 
     return joueurActu
 
-def caseTable(caseDjChoisi=[]):
+def caseTable(caseChoisi, caseDjChoisi=[]): #Faut changer x,y en a,b pour éciter les conflit
     verifCase=True
     while verifCase:
-        caseChoisi=int(input("Entrer la case que vous voulez jouer (0-8)"))
         verifCase=False
         for c in caseDjChoisi:
             if caseChoisi==c:
@@ -35,25 +34,25 @@ def caseTable(caseDjChoisi=[]):
     caseDjChoisi.append(caseChoisi)
     print(caseDjChoisi)
     if caseChoisi==1:
-        x,y=0,0
+        a,b=0,0
     elif caseChoisi==2:
-        x,y=1,0
+        a,b=1,0
     elif caseChoisi==3:
-        x,y=2,0
+        a,b=2,0
     elif caseChoisi==4:
-        x,y=0,1
+        a,b=0,1
     elif caseChoisi==5:
-        x,y=1,1
+        a,b=1,1
     elif caseChoisi==6:
-        x,y=2,1
+        a,b=2,1
     elif caseChoisi==7:
-        x,y=0,2
+        a,b=0,2
     elif caseChoisi==8:
-        x,y=1,2
+        a,b=1,2
     elif caseChoisi==9:
-        x,y=2,2
+        a,b=2,2
     
-    return x,y
+    return a,b
 
 def carteJoue():
     carteActu=int(input("Entrer le numero de la carte que vous voulez jouer (1-5)"))
@@ -72,7 +71,13 @@ def jeux(tableJeux,mainJoueur_1,mainJoueur_2,joueurActu):
             pass
 
 for i in range(5):
-    a=carteJoue()
-    y,x=caseTable()
-    tableJeux[x][y]=f"carte {a}"
+    caseChoisi=int(input("choisi case"))
+    if joueurActu: joueur="j1"
+    elif not joueurActu: joueur="j2"
+    y,x=caseTable(caseChoisi,caseDjChoisi=[])
+    if joueur=="j1":
+        tableJeux[x][y]=f"{mainJoueur_1[carteJoue()-1]} {joueur}"
+    else:
+        tableJeux[x][y]=f"{mainJoueur_2[carteJoue()-1]} {joueur}"
+    joueurActu=tour(joueurActu)
     afficheTable(tableJeux)
