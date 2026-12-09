@@ -70,7 +70,7 @@ def jeux(tableJeux,mainJoueur_1,mainJoueur_2,joueurActu):
             mainJoueur_1[carteActu]
             pass
 
-for i in range(5):
+"""for i in range(5):
     caseChoisi=int(input("choisi case"))
     if joueurActu: joueur="j1"
     elif not joueurActu: joueur="j2"
@@ -80,4 +80,4 @@ for i in range(5):
     else:
         tableJeux[x][y]=f"{mainJoueur_2[carteJoue()-1]} {joueur}"
     joueurActu=tour(joueurActu)
-    afficheTable(tableJeux)
+    afficheTable(tableJeux)"""

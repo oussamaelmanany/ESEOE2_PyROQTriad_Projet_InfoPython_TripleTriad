@@ -18,6 +18,7 @@ joueurActu=True
 #_________________________Boucle______________________________
 while running:
     graph.graphTable()
+    pygame.display.flip()
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             pygame.quit()
@@ -29,13 +30,11 @@ while running:
 
             a,b=mat.caseTable(caseChoisi, caseDjChoisi=[])
             if joueurActu:
-                tableJeux[a][b]=f"{mainJoueur_1[mat.carteJoue()-1]} j1"
+                tableJeux[a][b]=f"{mainJoueur_1[graph.getCarte(x,y)]} j1"
             else:
-                tableJeux[a][b]=f"{mainJoueur_2[mat.carteJoue()-1]} j2"
+                tableJeux[a][b]=f"{mainJoueur_2[graph.getCarte]} j2"
             joueurActu=mat.tour(joueurActu)
             mat.afficheTable(tableJeux)
-
-
 
 
     horloge.tick(60)
